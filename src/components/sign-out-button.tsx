@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { LogOut } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 
 export default function SignOutButton() {
@@ -12,5 +13,10 @@ export default function SignOutButton() {
     router.refresh();
   }
 
-  return <button className="underline" onClick={signOut}>Sign out</button>;
+  return (
+    <button type="button" className="btn btn-soft" onClick={signOut}>
+      <LogOut aria-hidden className="size-4" />
+      Sign out
+    </button>
+  );
 }

@@ -1,27 +1,107 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Change these colors to re-theme the whole site */
+@theme {
+  --color-page: #fff5f8;
+  --color-card: #ffffff;
+  --color-blush: #ffe3ec;
+  --color-rose: #ffb3cb;
+  --color-rose-dark: #ff9dbd;
+  --color-berry: #a3195b;
+  --color-ink: #3b1f2d;
+  --color-muted: #765566;
+  --color-line: #f4ccd9;
+  --font-sans: "Lexend Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: only light; /* stays pink on devices set to dark mode */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-page);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Slightly larger text on tablets and computers */
+@media (min-width: 700px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+/* Notes text colors (outside a layer, so they win over the typography plugin) */
+.notes-prose {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-bullets: var(--color-berry);
+  --tw-prose-counters: var(--color-berry);
+  --tw-prose-links: var(--color-berry);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-berry);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-5 font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-rose text-ink hover:bg-rose-dark;
+  }
+  .btn-soft {
+    @apply border border-line bg-card text-berry hover:bg-blush;
+  }
+  .panel {
+    @apply rounded-2xl border border-line bg-card p-4 sm:p-6;
+  }
+  .field {
+    @apply block min-h-12 w-full rounded-xl border border-line bg-card px-4 text-base;
+  }
+  .alert {
+    @apply rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800;
+  }
+
+  /* Flashcards look like ruled index cards */
+  .flip {
+    perspective: 1200px;
+  }
+  .flip-inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 0.45s ease;
+  }
+  .flip-inner[data-flipped="true"] {
+    transform: rotateY(180deg);
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+  }
+  .index-card {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 16rem;
+    padding: 0 1.25rem 1rem 3.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    backface-visibility: hidden;
+    line-height: 2rem;
+    overflow-wrap: anywhere;
+    background:
+      linear-gradient(90deg, transparent 2.5rem, #f78fb3 2.5rem calc(2.5rem + 2px), transparent 0),
+      repeating-linear-gradient(transparent 0 calc(2rem - 1px), #fbdce6 0 2rem),
+      var(--color-card);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flip-inner {
+      transition: none;
+    }
+  }
 }
